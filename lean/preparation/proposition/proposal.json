@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p,q$ be positive integers and fix an arbitrary tuple $(c_0,c_1,c_2,c_3)\\in\\mathbb Z^4$.",
+      "id": "positive-exponents-and-arbitrary-initial-tuple",
+      "lean_fragment": "  ∀ (p q : ℕ) (c : Fin 4 → ℤ), 0 < p → 0 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the ring $\\mathbb R[\\varepsilon]/(\\varepsilon^2)$, set $A_i=1+c_i\\varepsilon$ for $0\\le i\\le 3$",
+      "id": "real-dual-carrier-and-initial-values",
+      "lean_fragment": "    (p q : ℕ) (c : Fin 4 → ℤ) (A : ℕ → DualNumber ℝ) : Prop :=\n  (∀ i : Fin 4, A i = 1 + TrivSqZeroExt.inr (c i : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and impose the recurrence\n$$\nA_{n+4}A_n=A_{n+3}^{p}A_{n+1}^{p}+(1+\\varepsilon)A_{n+2}^{q}\\qquad(n\\ge 0).\n$$",
+      "id": "first-dual-exchange",
+      "lean_fragment": "  ∀ n, A (n + 4) * A n = (A (n + 1) * A (n + 3)) ^ p +\n    (1 + DualNumber.eps) * A (n + 2) ^ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that these conditions determine a unique forward sequence $A_n=a_n+b_n\\varepsilon$",
+      "id": "forward-orbit-existence-and-uniqueness",
+      "lean_fragment": "    ∃ A : ℕ → DualNumber ℝ,\n      OvsienkoTabachnikovFirstDualSomos.IsOrbit p q c A ∧\n      (∀ B, OvsienkoTabachnikovFirstDualSomos.IsOrbit p q c B → B = A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that these conditions determine a unique forward sequence $A_n=a_n+b_n\\varepsilon$, that $a_n>0$ for every $n\\ge 0$",
+      "id": "strictly-positive-constant-coefficients",
+      "lean_fragment": "      (∀ B, OvsienkoTabachnikovFirstDualSomos.IsOrbit p q c B → B = A) ∧\n      (∀ n, 0 < (A n).fst) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each such choice of $p,q$ and initial tuple,\n$$\n\\bigl(b_n\\in\\mathbb Z\\text{ for every }n\\ge 0\\bigr)\\quad\\Longleftrightarrow\\quad p=1.\n$$",
+      "id": "pointwise-integrality-equivalence",
+      "lean_fragment": "      ((∀ n, ∃ b : ℤ, (b : ℝ) = (A n).snd) ↔ p = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a99b466781c91b5c33948109629ee5b0c0b72c5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the forward recurrence in real dual numbers. It requires the orbit to exist uniquely with positive constant parts and gives an exact integrality criterion for each initial tuple. All the first-order coefficients are integers exactly when the first exponent equals one.",
+      "credit": "Valentin Ovsienko and Serge Tabachnikov proved sufficiency when the first exponent equals one in part one of Corollary Five point Two. They posed the full equivalence directly after the proof. The cited Trureturing theorem gives the complete formal solution and characterizes the orbit over the real dual numbers.",
+      "motivation": "The coefficient of the square-zero generator records the first-order change in the recurrence. For the first nonhomogeneous Somos recurrence of order four, the authors ask which exponents keep this coefficient integral at every step for each choice of the four starting integers.",
+      "statement": "Let $p,q$ be positive integers and fix an arbitrary tuple $(c_0,c_1,c_2,c_3)\\in\\mathbb Z^4$. In the ring $\\mathbb R[\\varepsilon]/(\\varepsilon^2)$, set $A_i=1+c_i\\varepsilon$ for $0\\le i\\le 3$ and impose the recurrence\n$$\nA_{n+4}A_n=A_{n+3}^{p}A_{n+1}^{p}+(1+\\varepsilon)A_{n+2}^{q}\\qquad(n\\ge 0).\n$$\nShow that these conditions determine a unique forward sequence $A_n=a_n+b_n\\varepsilon$, that $a_n>0$ for every $n\\ge 0$, and that for each such choice of $p,q$ and initial tuple,\n$$\n\\bigl(b_n\\in\\mathbb Z\\text{ for every }n\\ge 0\\bigr)\\quad\\Longleftrightarrow\\quad p=1.\n$$",
+      "title": "Ovsienko–Tabachnikov conjecture on integrality for the first dual non-homogeneous Somos-4 recurrence"
+    },
+    "zh": {
+      "contribution": "冻结命题在实对偶数环中明确写出向前递推，要求轨道存在且唯一，每项常数部分为正。对每一组整数初值，所有无穷小系数都是整数恰好当第一个指数等于一。",
+      "credit": "瓦连京·奥夫先科和谢尔盖·塔巴奇尼科夫在推论五点二第一部分证明了第一个指数等于一时的充分方向，随后提出完整等价式。所引 Trureturing 定理给出完整形式化解答，并刻画实对偶数轨道。",
+      "motivation": "对偶数中无穷小元的系数记录递推的一阶变化。原作者逐组考察四个整数初值，追问四阶 Somos 递推的第一种非齐次变形在哪些指数条件下能让无穷小系数逐项保持为整数。",
+      "statement": "设 $p,q$ 为正整数，任取一组整数初值 $(c_0,c_1,c_2,c_3)\\in\\mathbb Z^4$。在实对偶数环 $\\mathbb R[\\varepsilon]/(\\varepsilon^2)$ 中，令 $A_i=1+c_i\\varepsilon$（$0\\le i\\le 3$），并规定递推关系\n$$\nA_{n+4}A_n=A_{n+3}^{p}A_{n+1}^{p}+(1+\\varepsilon)A_{n+2}^{q}\\qquad(n\\ge 0).\n$$\n证明这些条件唯一确定一个向前递推的序列 $A_n=a_n+b_n\\varepsilon$，且对每个 $n\\ge 0$ 有 $a_n>0$。对每一组给定的 $p,q$ 与整数初值，证明\n$$\n\\bigl(\\forall n\\ge 0,\\ b_n\\in\\mathbb Z\\bigr)\\quad\\Longleftrightarrow\\quad p=1.\n$$",
+      "title": "Ovsienko–Tabachnikov 关于第一种非齐次对偶 Somos-4 递推的整数性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174629-7644-OvsienkoTabachnikovFirstDualSomosIntegrality",
+  "review_scope": {
+    "boundary_cases": "Index zero is the first recurrence step with four prescribed terms. Exponent one is allowed for either exponent. The positive-integer hypotheses exclude zero exponents.",
+    "correspondence": {
+      "conclusion": "For each choice of parameters and four integers the forward orbit exists uniquely. Its constant parts are positive, and integrality of every first-order coefficient is equivalent to the first exponent equaling one.",
+      "correspondence": "The ambient sequence runs over the natural numbers and the four initial slots use Fin of size four. The predicate states the product recurrence at every index, and the integer witness for integrality is inside the universal index quantifier.",
+      "definitions": "The square of the infinitesimal generator is zero. Every real dual number has a unique real constant part and real first-order coefficient, which the target reads through the two projections.",
+      "hypotheses": "Both exponents are positive integers. At the four leading positions the constant parts are one and the first-order coefficients are independently chosen integers. The twist has first-order coefficient one.",
+      "reviewer": "site-review-zjlo6Xd_axNTQk0A0g64aJNBEsNiPwkxoTlURhr1eiQ",
+      "scope": "The first deformation places the dual factor on the middle-index term. In the same paragraph the authors separately ask about the second deformation, in which the dual factor multiplies the product of the outer terms.",
+      "source_statement": "Section Five point Four of the May 2017 preprint gives the scalar recurrence and the four leading ones. The paragraph after the proof of Corollary Five point Two explicitly conjectures the full equivalence for the first dual deformation."
+    },
+    "dependencies": "The target uses Mathlib real numbers and its dual-number algebra. The pinned Trureturing theorem belongs to the proof evidence. Its specific dependencies are not premises of the frozen proposition.",
+    "domains": "The exponents and forward indices are natural numbers. The initial first-order coefficients are integers embedded in the real numbers. Every orbit entry lies in the real commutative algebra of dual numbers.",
+    "nonvacuity": "There are positive exponents and all integer tuples are allowed, including the zero tuple. The target asserts existence before comparing the actual orbit with every other sequence satisfying its initial values and recurrence.",
+    "preparer": "site-publication-5a99b466781c91b5c33948109629ee5b0c0b72c5",
+    "reviewer": "site-review-zjlo6Xd_axNTQk0A0g64aJNBEsNiPwkxoTlURhr1eiQ",
+    "source_sha256": "0865ebf73403dce56e04bc0bd47a1046ca60f5c3b8d889042e361e3ddb00981e",
+    "target_digest": "bf3bc8bb74aa8ce86b031f724b36ce7a903ee40a39c6174562a543c6969a995f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Valentin Ovsienko",
+      "Serge Tabachnikov"
+    ],
+    "locator": "§5.4, p. 11, unnumbered conjecture in the paragraph following the proof of Corollary 5.2, first deformation. The four initial values and Corollary 5.2(i) are on p. 10.",
+    "path": "README.md",
+    "prior_credit": "In Corollary Five point Two, part one, Ovsienko and Tabachnikov proved that the first exponent equaling one suffices for integrality for every choice of four integer initial shadow coefficients. They conjectured the full equivalence in the paragraph after the proof.",
+    "revision": "5a99b466781c91b5c33948109629ee5b0c0b72c5",
+    "sha256": "0865ebf73403dce56e04bc0bd47a1046ca60f5c3b8d889042e361e3ddb00981e"
+  },
+  "source_digest": "0865ebf73403dce56e04bc0bd47a1046ca60f5c3b8d889042e361e3ddb00981e",
+  "sources": {
+    "README.md": {
+      "sha256": "0865ebf73403dce56e04bc0bd47a1046ca60f5c3b8d889042e361e3ddb00981e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.DualNumber\nimport Mathlib.Data.Real.Basic\n\ndef OvsienkoTabachnikovFirstDualSomos.IsOrbit\n    (p q : ℕ) (c : Fin 4 → ℤ) (A : ℕ → DualNumber ℝ) : Prop :=\n  (∀ i : Fin 4, A i = 1 + TrivSqZeroExt.inr (c i : ℝ)) ∧\n  ∀ n, A (n + 4) * A n = (A (n + 1) * A (n + 3)) ^ p +\n    (1 + DualNumber.eps) * A (n + 2) ^ q\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (c : Fin 4 → ℤ), 0 < p → 0 < q →\n    ∃ A : ℕ → DualNumber ℝ,\n      OvsienkoTabachnikovFirstDualSomos.IsOrbit p q c A ∧\n      (∀ B, OvsienkoTabachnikovFirstDualSomos.IsOrbit p q c B → B = A) ∧\n      (∀ n, 0 < (A n).fst) ∧\n      ((∀ n, ∃ b : ℤ, (b : ℝ) = (A n).snd) ↔ p = 1)\n",
+    "state": "preparing",
+    "target_digest": "bf3bc8bb74aa8ce86b031f724b36ce7a903ee40a39c6174562a543c6969a995f"
+  },
+  "target_id": "proposition"
+}

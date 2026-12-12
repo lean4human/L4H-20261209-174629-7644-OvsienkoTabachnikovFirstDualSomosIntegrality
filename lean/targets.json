@@ -24,6 +24,30 @@
           "value": "这个猜想给出一个精确判据，刻画在四个初始 ε 系数可以独立取任意整数时，Somos-4 的这一对偶数变形何时在整个递推过程中保持 ε 系数为整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is the first recurrence step with four prescribed terms. Exponent one is allowed for either exponent. The positive-integer hypotheses exclude zero exponents.",
+        "correspondence": {
+          "conclusion": "For each choice of parameters and four integers the forward orbit exists uniquely. Its constant parts are positive, and integrality of every first-order coefficient is equivalent to the first exponent equaling one.",
+          "correspondence": "The ambient sequence runs over the natural numbers and the four initial slots use Fin of size four. The predicate states the product recurrence at every index, and the integer witness for integrality is inside the universal index quantifier.",
+          "definitions": "The square of the infinitesimal generator is zero. Every real dual number has a unique real constant part and real first-order coefficient, which the target reads through the two projections.",
+          "hypotheses": "Both exponents are positive integers. At the four leading positions the constant parts are one and the first-order coefficients are independently chosen integers. The twist has first-order coefficient one.",
+          "reviewer": "site-review-zjlo6Xd_axNTQk0A0g64aJNBEsNiPwkxoTlURhr1eiQ",
+          "scope": "The first deformation places the dual factor on the middle-index term. In the same paragraph the authors separately ask about the second deformation, in which the dual factor multiplies the product of the outer terms.",
+          "source_statement": "Section Five point Four of the May 2017 preprint gives the scalar recurrence and the four leading ones. The paragraph after the proof of Corollary Five point Two explicitly conjectures the full equivalence for the first dual deformation."
+        },
+        "dependencies": "The target uses Mathlib real numbers and its dual-number algebra. The pinned Trureturing theorem belongs to the proof evidence. Its specific dependencies are not premises of the frozen proposition.",
+        "domains": "The exponents and forward indices are natural numbers. The initial first-order coefficients are integers embedded in the real numbers. Every orbit entry lies in the real commutative algebra of dual numbers.",
+        "evidence": {
+          "audit_sha256": "0b5c5c30036f60522a0e8f3e1e2c09b697683fdb3df9e15ba8ea617af5765f10",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22adea056128e1debeebb3b77ee35c82295ff357932aab66db75f89a18aa390d"
+        },
+        "nonvacuity": "There are positive exponents and all integer tuples are allowed, including the zero tuple. The target asserts existence before comparing the actual orbit with every other sequence satisfying its initial values and recurrence.",
+        "preparer": "site-publication-5a99b466781c91b5c33948109629ee5b0c0b72c5",
+        "reviewer": "site-review-zjlo6Xd_axNTQk0A0g64aJNBEsNiPwkxoTlURhr1eiQ",
+        "source_sha256": "0865ebf73403dce56e04bc0bd47a1046ca60f5c3b8d889042e361e3ddb00981e",
+        "target_digest": "bf3bc8bb74aa8ce86b031f724b36ce7a903ee40a39c6174562a543c6969a995f"
+      },
       "source": {
         "authors": [
           "Valentin Ovsienko",
@@ -35,7 +59,7 @@
         "revision": "5a99b466781c91b5c33948109629ee5b0c0b72c5",
         "sha256": "0865ebf73403dce56e04bc0bd47a1046ca60f5c3b8d889042e361e3ddb00981e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf3bc8bb74aa8ce86b031f724b36ce7a903ee40a39c6174562a543c6969a995f"
     }
   }

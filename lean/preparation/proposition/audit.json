@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each exponent may equal one. Zero is excluded for either exponent. Zero and negative entries are allowed in the tuple.",
+      "clause": "positive-exponents-and-arbitrary-initial-tuple",
+      "conclusion": "The existence, uniqueness, positivity and equivalence obligations all apply to this same choice of inputs.",
+      "definitions": "A function from the four-element index type to the integers represents the ordered tuple with independent entries.",
+      "dependencies": "Indexing the initial values through the finite type is sufficient to represent the tuple. No selection of initial values from a restricted family is needed.",
+      "hypotheses": "The natural exponents are each required to be strictly positive. The initial integer tuple has unrestricted entries.",
+      "nonvacuity": "Choosing both exponents equal to one and all four initial coefficients equal to zero gives admissible data.",
+      "quantifiers": "Universal quantifiers fix the two exponents and all four initial coefficients before any orbit is chosen.",
+      "scope_and_credit": "The exponents come from the opening of Section Five point Four and the arbitrary initial integers from the first part of its corollary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite index ranges from zero to three. The shift reconciles the corollary’s one-based notation for those four positions with the zero-based scalar recurrence.",
+      "clause": "real-dual-carrier-and-initial-values",
+      "conclusion": "The initial equation equates the entire dual number, specifying both the constant and the first-order parts.",
+      "definitions": "The right injection puts the real cast of the integer in the first-order component and gives it constant part zero.",
+      "dependencies": "The Mathlib dual-number algebra realizes the real algebra with a square-zero infinitesimal unit used in Section One.",
+      "hypotheses": "The scalar leading values are all one. The first-order initial values are precisely the chosen integers.",
+      "nonvacuity": "The specified four dual terms are well-defined for every tuple, including signed and zero integers.",
+      "quantifiers": "For each index among the first four, the target fixes the corresponding initial dual value.",
+      "scope_and_credit": "The source supplies the real dual-number definition, the four leading ones and the four independent integer coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the exchange uses indices zero through three to specify the entry at index four.",
+      "clause": "first-dual-exchange",
+      "conclusion": "The Lean equation places the term four steps ahead and the current term on the left. The terms one and three steps ahead form the powered product on the right.",
+      "definitions": "The outer product is raised to the first exponent. The dual-number ring is commutative, so this equals the product of the two outer terms each raised to that exponent.",
+      "dependencies": "Commutativity makes the reversed order of the two outer factors harmless, and the product power expands to the separate powers in the text.",
+      "hypotheses": "The middle term carries the second exponent and is multiplied by one plus the square-zero generator.",
+      "nonvacuity": "The initial constant term is one and the positivity obligation supplies units throughout the forward recurrence.",
+      "quantifiers": "The exchange is imposed at every natural index, starting at zero, for the fixed exponents and initial tuple.",
+      "scope_and_credit": "This matches the recurrence in the first conjecture immediately following the proof of Corollary Five point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four prescribed entries start the forward recurrence. Each subsequent entry is specified by a single next step.",
+      "clause": "forward-orbit-existence-and-uniqueness",
+      "conclusion": "Existence is explicit and uniqueness is equality of entire sequences for the same data.",
+      "definitions": "An orbit is a sequence indexed by natural numbers satisfying all four initial values and all indexed exchange equations.",
+      "dependencies": "The unit criterion follows from the real dual-number definition. The paper also gives the inverse formula in its section on linearization.",
+      "hypotheses": "The uniqueness implication assumes exactly the initial and recurrence predicate for the candidate sequence.",
+      "nonvacuity": "Each positive constant part makes its dual number a unit, so the cross-multiplied recurrence corresponds to the forward recurrence used in the paper.",
+      "quantifiers": "For each data tuple the target chooses one forward sequence and compares it with every other real dual sequence satisfying the same conditions.",
+      "scope_and_credit": "Existence and uniqueness make explicit which sequence is defined by the original recurrence and initial conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first four constants are one, and the first new constant is two since both summands have constant part one.",
+      "clause": "strictly-positive-constant-coefficients",
+      "conclusion": "All constant terms are strictly positive. The stated positivity is assigned to the constant projection.",
+      "definitions": "The first projection is the real constant term of a dual number and is the scalar sequence in the paper.",
+      "dependencies": "Taking constant parts sends the nilpotent twist factor to one and yields the scalar exchange at the start of Section Five point Four.",
+      "hypotheses": "The scalar recurrence starts with four ones and its right-hand side sums products of positive powers.",
+      "nonvacuity": "At every step positive preceding constants yield a positive next constant on division by the positive current constant.",
+      "quantifiers": "Strict positivity holds at every natural index of the witness, including the four prescribed entries.",
+      "scope_and_credit": "This explicit obligation certifies well-defined forward iteration in the setting of the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four starting coefficients are already integral. For an allowed first exponent larger than one the equivalence requires a nonintegral coefficient somewhere later for every fixed tuple.",
+      "clause": "pointwise-integrality-equivalence",
+      "conclusion": "If the first exponent is one every first-order coefficient is integral. Conversely, integrality of all coefficients for that orbit forces the first exponent to be one.",
+      "definitions": "The second projection is the infinitesimal coefficient. Equality with the real cast of some integer expresses integrality of that coefficient.",
+      "dependencies": "All witnesses are ordinary integers cast into the real numbers. The target has no assumption of integrality at further indices.",
+      "hypotheses": "The unique orbit is governed by the first twisted recurrence, with the prescribed data and both exponents positive.",
+      "nonvacuity": "The existence and uniqueness conjuncts supply a genuine forward orbit for every allowed tuple on which to evaluate both sides.",
+      "quantifiers": "For every fixed input tuple, each index has its own integer witness. The equivalence has the same outer scope as that tuple.",
+      "scope_and_credit": "The original authors proved the sufficient direction and conjectured the full equivalence. The cited fixed Lean theorem proves both directions for the first deformation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22adea056128e1debeebb3b77ee35c82295ff357932aab66db75f89a18aa390d",
+  "repository": "lean4human/L4H-20261209-174629-7644-OvsienkoTabachnikovFirstDualSomosIntegrality",
+  "reviewer_operation": "site-review-zjlo6Xd_axNTQk0A0g64aJNBEsNiPwkxoTlURhr1eiQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the real dual-number carrier, both positive exponents, the four initial values, the first twisted exchange, the unique forward orbit, its positive constant projection and the full pointwise integrality equivalence. Section One defines the coefficients, page ten gives the initial data and the sufficient direction, and page eleven gives the full conjecture for this deformation. The original paper distinguishes the separately posed second deformation.",
+  "source_digest": "0865ebf73403dce56e04bc0bd47a1046ca60f5c3b8d889042e361e3ddb00981e",
+  "target_id": "proposition"
+}
